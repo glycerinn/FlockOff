@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class ObstacleSpawner : MonoBehaviour
@@ -6,6 +5,8 @@ public class ObstacleSpawner : MonoBehaviour
     [Header("Spawn Settings")]
     public GameObject[] prefabs;
     public float spawnInterval = 2f;
+    public float minSpawnInterval = 0.5f;
+    public float difficultyIncrease = 0.05f;
     public float spawnX = 12f;
     public float minY = -3f;
     public float maxY = 3f;
@@ -20,6 +21,9 @@ public class ObstacleSpawner : MonoBehaviour
         {
             SpawnObject();
             timer = 0f;
+
+            spawnInterval -= difficultyIncrease;
+            spawnInterval = Mathf.Max(spawnInterval, minSpawnInterval);
         }
     }
 
@@ -31,6 +35,7 @@ public class ObstacleSpawner : MonoBehaviour
         int randomIndex = Random.Range(0, prefabs.Length);
         float randomY = Random.Range(minY, maxY);
         Vector3 spawnPosition = new Vector3(spawnX, randomY, 0f);
+
         Instantiate(prefabs[randomIndex], spawnPosition, Quaternion.identity);
     }
 }
